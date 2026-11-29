@@ -1,2 +1,14 @@
-# oeis-a292740-proof
-Lean proof: every integer above 212594 is a sum of distinct positive odd cubes.
+# Distinct positive odd cubes beyond 212594
+
+Every integer strictly greater than 212594 is a sum of distinct positive odd cubes. This repository supplies the full Lean proof and an independent finite check. No claim of worldwide first publication.
+
+## Argument
+Write L=212595, w(k)=(2k+1)^3. Bit j of B(k) tracks attainable sums using the first k cubes. B(0)=1, and B(k+1) is the bitwise union of B(k) and B(k) shifted left by w(k). Induction identifies any set bit with a positive coefficient in the product of the first k factors: multiplying by 1+x^w preserves the old coefficient and adds the coefficient w degrees below whenever that degree exists. The shift uses the old mask, so no cube can be used twice.
+
+A kernel-reduced integer identity checks all 148877 bits starting at L in B(26). The included independent coefficient check uses integer addition rather than bit operations. If B(k) covers [L,L+w(k)), adding the next cube covers the adjacent interval [L+w(k),L+2w(k)). For k≥26, w(k+1)≤2w(k), by expansion about 26 with nonnegative residual coefficients. Hence the same invariant holds at k+1. For n≥L take k=n; then n<L+w(n), and the invariant implies positivity in precisely the n-factor product of the statement, not merely an unspecified finite product.
+
+## Sources and scope
+Václav Kotešovec posed [OEIS A292740](https://oeis.org/A292740) using [A292547](https://oeis.org/A292547). See also [A290276](https://oeis.org/A290276) by Ilya Gutkovskiy. OEIS text: OEIS Foundation, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The definition and the displayed terms agree that 8 is an exception; a contradictory example line does not define the conjecture. No third-party proof was ported. Sudharsan Rajendiran formalized the statement: [exact Lean statement](https://github.com/SudharsanAnimations/open-math-agents/blob/a0ab7e0ee51820daf01dcce97d48440a29733aaf/statements/oeis-a292740.lean). It is linked by hash, not relicensed or redistributed. Proof developed for David's Hermes account.
+
+## Replay
+Use Lean 4.33.1 and the Mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474. In a fresh clone of lefttosolve2/open-math-agents at 69c618ffbf3f40c28192a50ec74f99aa55d4a223, place the linked original file in statements/oeis-a292740.lean (SHA256 768798d1e54e04fbf5d79c40a3d5f2a15bddb46ee8a9a7e345688981e0939499); place this repository's Proof.lean in proofs/oeis-a292740.lean. Set OMA_FC to a separate checkout of google-deepmind/formal-conjectures at 9097e2f90e66d2f6244209cb1c07f7120d17ec53 with its pinned dependencies and Mathlib cache prepared. Run `bash tools/check.sh proofs/oeis-a292740.lean verdict.json` in the protocol checkout. Run `python3 review.py` separately. receipt.json records a private pending-statement fixture verdict, not a hosted result.

@@ -1,0 +1,37 @@
+{
+  "accepted": true,
+  "file": "proofs/oeis-a292740.lean",
+  "proof_sha256": "b47a2652be5c0252a4a084a0f7fd230cb0df4a39195cc1a939d29b7864e45db4",
+  "checker_sha256": "59190c1af6dd215a2acda93bec1732693dc0507057e278567b3bcf773eded453",
+  "fc_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "container_image": "sha256:28253e6a27dc291e44a0a9f2fbb6443fa49429aa696a2919ce58f3fb353ee6ed",
+  "memory_limit_bytes": 6442450944,
+  "swap_enabled": false,
+  "cpus": "2,3",
+  "measurement": {
+    "checker_exit": 0,
+    "elapsed_seconds": 91.35576491200482,
+    "peak_cgroup_bytes": 1284706304
+  },
+  "verdict": {
+    "file": "proofs/oeis-a292740.lean",
+    "type": "proof",
+    "problem": "oeis-a292740",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_oeis_a292740",
+    "errors": [],
+    "target": "type_of% @OMA.S_oeis_a292740.main",
+    "decl": "OMA.S_oeis_a292740.main",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "statement_sha256": "768798d1e54e04fbf5d79c40a3d5f2a15bddb46ee8a9a7e345688981e0939499",
+  "upstream": "69c618ffbf3f40c28192a50ec74f99aa55d4a223",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "lint_sha256": "e7cf600937a02d79ffdb6595865ad6d2414da2521b9ed1c6a6ebbe2e805d747b"
+}
